@@ -74,6 +74,18 @@
     </div>
     <div id="enter-fullscreen" class="hidden"></div>
     <div id="pointercontainer" tabindex="0"></div>
+    <script>
+        // Fix shared thes2.github.io localStorage conflict between MBU and MBG
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const val = localStorage.getItem(key);
+                if (val && val.includes('"screenWidth"') && !val.includes('"progression"')) {
+                    localStorage.removeItem(key);
+                }
+            }
+        } catch (e) {}
+    </script>
     <script type="text/javascript" src="marblegame.js"></script>
 </body>
 
